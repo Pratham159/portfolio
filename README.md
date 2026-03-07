@@ -1,3 +1,3 @@
-I just build a web page about my self or my personal portfolio page.
+I just built my portfolio webpage.
 
-You can see it and know about me.
+You can visit it and can know about me.
