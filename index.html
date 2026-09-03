@@ -6,878 +6,465 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Apex Dental Care | Multispeciality Clinic</title>
 
+  <!-- Bootstrap 5 CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&display=swap" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --white: #ffffff;
-      --cyan: #00e5ff;
-      --accent-gradient: linear-gradient(to right, #0077b6, #00e5ff);
+      --primary: #0077b6;
+      --primary-dark: #023e8a;
+      --accent: #00b4d8;
+      --light-bg: #f8fbfa;
+      --text-dark: #1a202c;
+      --text-muted: #64748b;
     }
 
     body {
-      background-color: #000000;
-      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-dark);
+      background-color: #ffffff;
       overflow-x: hidden;
-      font-family: "Barlow", sans-serif;
     }
 
-    /* --- NAVBAR LOGIC --- */
+    /* --- NAVBAR --- */
     .navbar {
-      padding: 0;
-      height: 70px;
-      background-color: rgba(0, 0, 0, 0.95);
+      height: 75px;
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(10px);
-      position: fixed;
-      width: 100%;
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
       top: 0;
       z-index: 1050;
-      display: flex;
-      align-items: center;
-      border-bottom: 1px solid rgba(0, 229, 255, 0.15);
     }
 
-    .logo {
-      display: flex;
-      align-items: center;
-      margin-top: auto;
-      gap: 10px;
-      font-size: 24px;
+    .brand-logo {
       font-weight: 800;
-      color: var(--cyan);
+      font-size: 22px;
+      color: var(--primary-dark);
       text-decoration: none;
-      font-family: "Bebas Neue", sans-serif;
-      letter-spacing: 1px;
-    }
-
-    .nav-links {
       display: flex;
-      gap: 20px;
-      list-style: none;
-      padding: 0;
-      margin: 0;
+      align-items: center;
+      gap: 8px;
     }
 
-    .nav-links a {
-      text-decoration: none;
-      color: white;
-      font-weight: 500;
-      text-transform: uppercase;
-      font-size: 14px;
-      transition: 0.3s;
+    .brand-logo i {
+      color: var(--accent);
+      font-size: 26px;
     }
 
-    .nav-links a:hover {
-      color: var(--cyan);
+    .nav-link {
+      font-weight: 600;
+      color: #475569;
+      font-size: 15px;
+      transition: 0.2s;
+    }
+
+    .nav-link:hover {
+      color: var(--primary);
     }
 
     /* --- BUTTONS --- */
-    .login-link {
+    .btn-primary-clinic {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
       color: white;
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 14px;
-      cursor: pointer;
-    }
-
-    .btn-register {
-      background: var(--accent-gradient);
-      padding: 9px 19px;
-      border-radius: 5px;
-      color: white;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .btn-register,
-    .btn {
-      border: none;
-      background: var(--accent-gradient);
-      background-size: 200% auto;
-      transition: 0.5s;
-    }
-
-    /* --- HERO SECTION --- */
-    .hero {
-      height: 100vh;
-      position: relative;
-      background: linear-gradient(to bottom, #091217 0%, #000 70%);
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-    }
-
-    /* --- BACKGROUND TEXT LOGIC --- */
-    .bg-watermark {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      font-family: "Bebas Neue", sans-serif;
-      font-size: 18vw;
-      font-weight: 900;
-      -webkit-text-stroke: 2px rgba(0, 229, 255, 0.2);
-      text-shadow: 0 0 40px rgba(0, 229, 255, 0.15);
-      color: transparent;
-      white-space: nowrap;
-      pointer-events: none;
-      letter-spacing: 1vw;
-      opacity: 0.2;
-      user-select: none;
-      filter: blur(1px);
-    }
-
-    .hero-text {
-      text-align: left;
-      text-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-      transform: none;
-      position: relative;
-      z-index: 2;
-    }
-
-    .main-heading {
-      font-size: clamp(32px, 8vw, 60px);
-      font-family: "Bebas Neue", sans-serif;
-      letter-spacing: 5px;
-      color: var(--white);
-      transition: transform 0.3s ease;
-      display: inline-block;
-    }
-
-    .main-heading span {
-      color: var(--cyan);
-      text-shadow: 0 0 20px rgba(0, 229, 255, 0.5);
-    }
-
-    .hero-text span {
-      font-size: clamp(32px, 8vw, 60px);
-      font-weight: 800;
-      margin-bottom: 10px;
-      color: var(--cyan);
-      display: inline-block;
-      -webkit-text-fill-color: var(--cyan);
-      font-family: "Bebas Neue", sans-serif;
-      text-shadow: 0 0 20px rgba(0, 229, 255, 0.4);
-    }
-
-    .hero-text p {
-      font-size: clamp(12px, 2vw, 18px);
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #c1c1c1;
-      margin: 15px 0 30px 0;
-    }
-
-    .btn {
-      background: var(--accent-gradient);
-      border: none;
-      padding: 10px 35px;
-      font-weight: bolder;
-      color: white;
+      font-weight: 600;
+      padding: 10px 24px;
       border-radius: 50px;
-      transition: 0.5s;
-      box-shadow: 0 0 20px rgba(0, 229, 255, 0.4);
-    }
-
-    .btn:hover {
-      transform: scale(1.05) translateY(-2px);
-      box-shadow: 0 0 30px rgba(0, 229, 255, 0.7);
-      color: white;
-    }
-
-    /* --- MOBILE OVERRIDES --- */
-    @media (max-width: 991px) {
-      .navbar-collapse {
-        background: #0d1418;
-        position: absolute;
-        top: 70px;
-        left: 0;
-        width: 100%;
-        padding: 20px;
-        text-align: center;
-        border-bottom: 2px solid var(--cyan);
-      }
-
-      .nav-links {
-        flex-direction: column;
-        gap: 15px;
-      }
-
-      .navbar-toggler {
-        border: none;
-      }
-
-      .navbar-toggler-icon {
-        filter: invert(1);
-      }
-    }
-
-    @media (max-width: 768px) {
-      .bg-watermark {
-        font-size: 25vw;
-        opacity: 0.1;
-      }
-    }
-
-    .section {
-      padding: 120px 0;
-    }
-
-    .about {
-      background-color: #000;
-      color: white;
-      padding-top: 60px;
-      padding-bottom: 80px;
-      margin-top: 0;
-      min-height: 80vh;
-      background: linear-gradient(to bottom, #000, #060b0e);
-    }
-
-    .about-text {
-      position: relative;
-      color: white;
-      text-align: center;
-      z-index: 2;
-      margin: auto;
-      max-width: 700px;
-    }
-
-    .about-text p, .section p {
-      font-size: clamp(12px, 2vw, 18px);
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #c1c1c1;
-      margin: 15px 0 30px 0;
-    }
-
-    .lead {
-      margin-bottom: 3rem;
-      letter-spacing: 4px;
-      font-size: 0.9rem;
-      color: #888;
-    }
-
-    .why-card {
-      background: linear-gradient(145deg, #070d10, #0e171c);
-      padding: 25px;
-      border-radius: 13px;
-      transition: 0.3s;
-      height: 100%;
-      border: 1px solid rgba(0, 229, 255, 0.08);
-    }
-
-    .why-card:hover {
-      transform: translateY(-5px) scale(1.02);
-      box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
-      border-color: var(--cyan);
-    }
-
-    .icon {
-      font-size: 30px;
-      color: var(--cyan);
-      margin-bottom: 15px;
+      border: none;
+      text-decoration: none;
       display: inline-flex;
-      width: 60px;
-      height: 60px;
       align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      box-shadow: 0 0 15px rgba(0, 229, 255, 0.25);
-      background: rgba(0, 229, 255, 0.05);
-    }
-
-    .why-card h5 {
-      margin-top: 10px;
-      font-weight: 600;
-    }
-
-    .why-card p {
-      font-size: 14px;
-      color: #aaa;
-    }
-
-    /* --- PLANS / SERVICES STYLING --- */
-    .plans {
-      background-color: #000;
-      padding: 100px 0;
-      position: relative;
-      background:
-        linear-gradient(to bottom, #060b0e, transparent 25%),
-        linear-gradient(to top, #060b0e, transparent 25%), #000;
-    }
-
-    .plans .card {
-      background: linear-gradient(145deg, #0c1418, #111a1f);
-      border: 1px solid rgba(0, 229, 255, 0.1);
-      color: white;
-      padding: 40px 32px;
-      border-radius: 20px;
-      box-shadow: 0 0 10px rgba(0, 229, 255, 0.08);
+      gap: 8px;
       transition: 0.3s;
+      box-shadow: 0 4px 15px rgba(0, 119, 182, 0.25);
     }
 
-    .plans .card h5 {
-      font-weight: 600;
-      letter-spacing: 2px;
-      font-family: "Oswald", sans-serif;
-    }
-
-    .plans .card:hover {
-      transform: translateY(-5px);
-    }
-
-    .plans h2 {
-      color: var(--cyan);
-      font-family: "Bebas Neue";
-    }
-
-    .plans li {
-      font-size: clamp(12px, 2vw, 16px);
-      letter-spacing: 1px;
-      text-transform: capitalize;
-      color: #c1c1c1;
-      margin-bottom: 5px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-      padding: 10px 0;
-    }
-
-    .plans li:last-child {
-      border-bottom: none;
-    }
-
-    .btn-butt {
-      background: transparent;
-      border: none;
-      padding: 10px 35px;
-      font-weight: bolder;
+    .btn-primary-clinic:hover {
       color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 119, 182, 0.35);
+    }
+
+    .btn-whatsapp {
+      background-color: #25d366;
+      color: white;
+      font-weight: 600;
+      padding: 12px 28px;
       border-radius: 50px;
-      box-shadow: 0 0 1px rgba(228, 227, 227, 0.4);
+      border: none;
       text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.3s;
+      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.25);
+    }
+
+    .btn-whatsapp:hover {
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+    }
+
+    /* --- HERO --- */
+    .hero {
+      padding: 90px 0 70px;
+      background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%);
+    }
+
+    .hero-badge {
       display: inline-block;
-      text-align: center;
-    }
-
-    .btn-butt:hover {
-      transform: scale(1.02) translateY(-3px);
-      box-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
-      color: white;
-    }
-
-    .plans .card.popular {
-      transform: scale(1.05);
-      border: 1px solid var(--cyan);
-      box-shadow: 0 0 25px rgba(0, 229, 255, 0.3);
-      position: relative;
-      z-index: 2;
-      background: linear-gradient(145deg, #111d24, #0c151a);
-    }
-
-    .popular .btn-butt, .contact .btn-butt {
-      background: var(--accent-gradient);
-      color: white;
-      box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
-    }
-
-    .badge-popular {
-      position: absolute;
-      top: -12px;
-      right: 15px;
-      background: var(--accent-gradient);
-      color: white;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 6px 14px;
-      border-radius: 20px;
-      letter-spacing: 1.5px;
-    }
-
-    .info {
-      font-size: 13px;
-      letter-spacing: 2px;
-      text-transform: capitalize;
-      color: #c1c1c1;
-      margin-top: -5px;
-      margin-bottom: 10px;
-      opacity: 0.5;
-    }
-
-    .plans .memb {
-      -webkit-text-fill-color: var(--cyan);
-      font-family: "Bebas Neue", sans-serif;
-      font-weight: 800;
-      font-size: 20px;
-      letter-spacing: 5px;
-    }
-
-    /* --- DOCTORS SECTION --- */
-    .trainer-card-pro {
-      background: #091014;
-      border-radius: 20px;
-      overflow: hidden;
-      border: 1px solid rgba(0, 229, 255, 0.1);
-      transition: 0.4s;
-    }
-
-    .trainer-card-pro:hover {
-      border-color: var(--cyan);
-      transform: translateY(-10px);
-    }
-
-    .trainer-img-container {
-      height: 280px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .trainer-img-container img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-    }
-
-    .trainer-details {
-      padding: 25px;
-      background: linear-gradient(to bottom, #091014, #000);
-    }
-
-    .trainer-details h3 {
-      font-family: "Bebas Neue", sans-serif;
-      letter-spacing: 2px;
-      color: #fff;
-      margin-bottom: 5px;
-    }
-
-    .trainer-details .specialty {
-      color: var(--cyan);
+      background: #e0f2fe;
+      color: var(--primary-dark);
       font-weight: 700;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      display: block;
-      margin-bottom: 15px;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 30px;
+      margin-bottom: 20px;
+      letter-spacing: 0.5px;
     }
 
-    .trainer-details .bio {
-      color: #aaa;
-      font-size: 14px;
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 54px);
+      font-weight: 800;
+      line-height: 1.2;
+      color: #0f172a;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      font-size: 17px;
+      color: var(--text-muted);
+      margin-bottom: 30px;
       line-height: 1.6;
-      margin-bottom: 20px;
     }
 
-    /* --- CONTACT --- */
-    .contact {
-      background: #091014;
+    .hero-img {
+      border-radius: 24px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12);
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+    }
+
+    /* --- STATS BAR --- */
+    .stats-bar {
+      background: #ffffff;
       border-radius: 20px;
-      overflow: hidden;
-      border: 1px solid rgba(0, 229, 255, 0.1);
-      transition: 0.4s;
+      padding: 25px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      border: 1px solid #e2e8f0;
+      margin-top: -40px;
+      position: relative;
+      z-index: 10;
     }
 
-    .contact-item {
-      display: flex;
-      align-items: start;
-      gap: 15px;
-      margin-bottom: 20px;
+    .stat-number {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--primary);
     }
 
-    .contact-item i {
-      font-size: 20px;
-      min-width: 40px;
-      color: var(--cyan);
-      margin-top: 2px;
-      height: 40px;
-      width: 45px;
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* --- SERVICES --- */
+    .section-title {
+      font-size: 34px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin-bottom: 45px;
+    }
+
+    .service-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 30px;
+      transition: 0.3s;
+      height: 100%;
+    }
+
+    .service-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0, 119, 182, 0.08);
+    }
+
+    .service-icon {
+      width: 55px;
+      height: 55px;
+      background: #e0f2fe;
+      color: var(--primary);
+      border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(0, 229, 255, 0.08);
-      border-radius: 10px;
+      font-size: 24px;
+      margin-bottom: 20px;
     }
 
-    .contact-item h6 {
-      margin: 0;
-      font-size: 12px;
-      letter-spacing: 2px;
-      color: #888;
+    .service-card h5 {
+      font-weight: 700;
+      font-size: 19px;
+      margin-bottom: 10px;
     }
 
-    .contact-item p {
-      margin: 4px 0 0;
-      font-size: 12px;
+    .service-card p {
+      font-size: 14px;
+      color: var(--text-muted);
       line-height: 1.6;
-      color: #ddd;
+      margin-bottom: 0;
     }
 
-    .form-control {
-      background: #04080a;
-      border: 1px solid rgba(0, 229, 255, 0.15);
+    /* --- DOCTOR PROFILE --- */
+    .doctor-card {
+      background: #f8fbfa;
+      border-radius: 24px;
+      padding: 40px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .doctor-img {
+      border-radius: 18px;
+      width: 100%;
+      max-height: 380px;
+      object-fit: cover;
+    }
+
+    /* --- APPOINTMENT CARD --- */
+    .appointment-box {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      border-radius: 24px;
+      padding: 50px 30px;
       color: white;
-      padding: 12px;
     }
 
-    .form-control:focus {
-      background: #04080a;
-      border-color: var(--cyan);
-      box-shadow: none;
-      color: white;
+    .appointment-box h2 {
+      font-weight: 800;
+      font-size: 32px;
+      margin-bottom: 12px;
     }
 
-    textarea.form-control {
-      resize: none;
-    }
-
+    /* --- FOOTER --- */
     .footer {
-      background: #000;
-      padding: 50px 0 20px;
-      border-top: 1px solid rgba(0, 229, 255, 0.1);
-    }
-
-    .footer-logo {
-      font-family: "Bebas Neue", sans-serif;
-      letter-spacing: 3px;
-      color: var(--cyan);
-      margin-bottom: 5px;
-    }
-
-    .footer-text {
-      font-size: 13px;
-      color: #aaa;
-      letter-spacing: 2px;
-    }
-
-    .footer-social a {
-      color: #aaa;
-      font-size: 25px;
-      margin-left: 10px;
-      transition: 0.09s;
-    }
-
-    .footer-social a:hover {
-      color: var(--cyan);
-    }
-
-    .footer-divider {
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      margin: 25px 0 15px;
-    }
-
-    .copyright {
-      font-size: 12px;
-      color: #777;
-      letter-spacing: 1px;
+      background: #0f172a;
+      color: #94a3b8;
+      padding: 40px 0 25px;
     }
   </style>
 </head>
 
 <body>
+
+  <!-- NAVBAR -->
   <nav class="navbar navbar-expand-lg">
-    <div class="container-fluid px-lg-5">
-      <a class="logo" href="#home">
-        APEX DENTAL CLINIC
+    <div class="container">
+      <a class="brand-logo" href="#">
+        <i class="bi bi-hospital"></i> APEX DENTAL
       </a>
 
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#clinicNav">
         <span class="navbar-toggler-icon"></span>
       </button>
 
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="nav-links mx-auto">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">Why Us</a></li>
-          <li><a href="#plans">Treatments</a></li>
-          <li><a href="#doctors">Doctors</a></li>
-          <li><a href="#contact">Contact</a></li>
+      <div class="collapse navbar-collapse" id="clinicNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link" href="#services">Treatments</a></li>
+          <li class="nav-item"><a class="nav-link" href="#doctor">Dentist</a></li>
+          <li class="nav-item"><a class="nav-link" href="#why-us">Why Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Clinic Hours</a></li>
         </ul>
-      </div>
-      <div class="d-flex align-items-center justify-content-center gap-3">
-        <a href="#contact" class="login-link">Timings</a>
-        <a href="#contact" class="btn-register">Book Visit</a>
+        <a href="https://wa.me/919876543210?text=Hello%20Doctor,%20I%20would%20like%20to%20book%20a%20consultation." class="btn-primary-clinic">
+          <i class="bi bi-calendar-check"></i> Book Visit
+        </a>
       </div>
     </div>
   </nav>
 
-  <section id="home" class="hero section">
+  <!-- HERO SECTION -->
+  <section class="hero">
     <div class="container">
-      <div class="bg-watermark">SMILE</div>
-      <div class="hero-text">
-        <span>ADVANCED & PAINLESS</span>
-        <h1 class="main-heading">DENTAL CARE</h1>
-        <p><strong>Precision • Hygiene • Lasting Results</strong><br />EST 2026</p>
-        <a href="#contact" class="btn btn-hover">CONSULT DOCTOR</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="about" class="about section">
-    <div class="container">
-      <div class="about-text col-lg-6 mx-auto">
-        <h1 class="main-heading">
-          Why Choose
-          <span>OUR CLINIC</span>
-        </h1>
-        <p class="lead">No pain. No long waiting queues. High standard care.</p>
-      </div>
-      <div class="row g-4">
-        <div class="col-md-6 col-lg-3">
-          <div class="why-card text-center">
-            <i class="bi bi-shield-check icon"></i>
-            <h5>Painless Tech</h5>
-            <p>Rotary root canals and computer-guided digital anesthesia</p>
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <span class="hero-badge"><i class="bi bi-shield-check me-1"></i> ADVANCED DENTAL CARE</span>
+          <h1>Gentle, Modern Dental Care for Your <span>Entire Family</span></h1>
+          <p>Experience pain-free treatments using high-definition digital dentistry. From painless root canals to clear aligners, your healthy smile starts here.</p>
+          
+          <div class="d-flex flex-wrap gap-3">
+            <a href="https://wa.me/919876543210?text=Hi,%20I%20want%20to%20book%20a%20dental%20appointment." class="btn-whatsapp">
+              <i class="bi bi-whatsapp"></i> Book on WhatsApp
+            </a>
+            <a href="#services" class="btn btn-outline-secondary px-4 rounded-pill fw-semibold py-2">
+              View Treatments
+            </a>
           </div>
         </div>
 
-        <div class="col-md-6 col-lg-3">
-          <div class="why-card text-center">
-            <i class="bi bi-award icon"></i>
-            <h5>MDS Specialists</h5>
-            <p>Super-specialist orthodontists and implantologists</p>
-          </div>
-        </div>
-
-        <div class="col-md-6 col-lg-3">
-          <div class="why-card text-center">
-            <i class="bi bi-patch-check icon"></i>
-            <h5>100% Sterile</h5>
-            <p>Class-B hospital-grade autoclave sterilization protocols</p>
-          </div>
-        </div>
-
-        <div class="col-md-6 col-lg-3">
-          <div class="why-card text-center">
-            <i class="bi bi-clock-history icon"></i>
-            <h5>Zero Wait Time</h5>
-            <p>Pre-scheduled appointments so you are attended immediately</p>
-          </div>
+        <div class="col-lg-6">
+          <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=800&auto=format&fit=crop" class="hero-img" alt="Modern Dental Clinic" />
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Treatments replacing Plans -->
-  <section id="plans" class="plans text-center text-white">
-    <div class="container">
-      <p class="info memb">Specialist Procedures</p>
-      <h1 class="main-heading text-center">Featured<span> Treatments</span></h1>
-      <p class="lead p">Clear pricing, transparent treatment consultations</p>
-
-      <div class="row g-4 mt-4">
+      <!-- QUICK HIGHLIGHTS / STATS -->
+      <div class="row stats-bar text-center g-3">
         <div class="col-md-4">
-          <div class="card text-start">
-            <h5 class="mb-4">Teeth Whitening & Scaling</h5>
-            <p class="info">Deep cleaning, plaque removal, enamel polishing</p>
-            <h2 class="mb-2">From ₹999</h2>
-            <p class="para mb-2" style="opacity: 0.4">/session</p>
-            <p class="duration">30-45 Minutes</p>
-            <ul class="list-unstyled" style="margin-top: 10px">
-              <li><i class="bi bi-check-circle me-2 text-info"></i>Ultrasonic Scaling</li>
-              <li><i class="bi bi-check-circle me-2 text-info"></i>Tobacco & Tea Stain Removal</li>
-              <li><i class="bi bi-check-circle me-2 text-info"></i>Free Oral Hygiene Kit</li>
-            </ul>
-            <a href="#contact" class="btn btn-butt mt-3 w-100">Book Session</a>
-          </div>
+          <div class="stat-number">10+</div>
+          <div class="stat-label">Years of Experience</div>
+        </div>
+        <div class="col-md-4 border-start border-end">
+          <div class="stat-number">5,000+</div>
+          <div class="stat-label">Painless Treatments Done</div>
         </div>
         <div class="col-md-4">
-          <div class="card text-start popular">
-            <div class="badge-popular">MOST RECOMMENDED</div>
-            <h5 class="mb-4">Single-Visit Root Canal</h5>
-            <p class="info">Save natural teeth without any pain or multiple visits</p>
-            <h2 class="mb-2">From ₹2,499</h2>
-            <p class="para mb-2" style="opacity: 0.4">/tooth</p>
-            <p class="duration">Digital Rotary RCT</p>
-            <ul class="list-unstyled" style="margin-top: 10px">
-              <li><i class="bi bi-check-circle me-2 text-info"></i>Digital Apex Locator</li>
-              <li><i class="bi bi-check-circle me-2 text-info"></i>Single-Sitting Procedure</li>
-              <li><i class="bi bi-check-circle me-2 text-info"></i>Includes Digital X-Rays</li>
-            </ul>
-            <a href="#contact" class="btn btn-butt mt-3 w-100">Consult Doctor</a>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="card text-start">
-            <h5 class="mb-4">Clear Aligners & Braces</h5>
-            <p class="info">Fix crooked teeth discreetly with invisible trays</p>
-            <h2 class="mb-2">Custom</h2>
-            <p class="para mb-2" style="opacity: 0.4">/treatment</p>
-            <p class="duration">EMI Available</p>
-            <ul class="list-unstyled" style="margin-top: 10px">
-              <li><i class="bi bi-check-circle me-2 text-info"></i>3D Digital Scan Preview</li>
-              <li><i class="bi bi-check-circle me-2 text-info"></i>Custom Invisible Trays</li>
-              <li><i class="bi bi-check-circle me-2 text-info"></i>Monthly Progress Reviews</li>
-            </ul>
-            <a href="#contact" class="btn btn-butt mt-3 w-100">Scan Teeth</a>
-          </div>
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Sterilized & Safe Tools</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Doctors Section -->
-  <section id="doctors" class="section trainer plans text-center text-white">
-    <div class="container">
-      <p class="info memb">Our Medical Team</p>
-      <h1 class="main-heading text-center">Meet Our<span> Specialists</span></h1>
-      <p class="lead p">Experienced clinicians focused on gentle patient care</p>
-
-      <div class="row g-4 mt-4">
-        <div class="col-md-3">
-          <div class="trainer-card-pro">
-            <div class="trainer-img-container">
-              <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=800&auto=format&fit=crop" class="img-fluid" alt="Chief Dentist" />
-            </div>
-            <div class="trainer-details text-start">
-              <h3 class="mb-1 text-uppercase">Dr. Jayesh Mehta</h3>
-              <span class="specialty">MDS - Implantologist</span>
-              <p class="bio">Specializing in immediate loading dental implants and complex full-mouth rehabilitation with 10+ years experience.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-3">
-          <div class="trainer-card-pro">
-            <div class="trainer-img-container">
-              <img src="https://images.unsplash.com/photo-1594824813512-68c34f2d7936?q=80&w=800&auto=format&fit=crop" class="img-fluid" alt="Orthodontist" />
-            </div>
-            <div class="trainer-details text-start">
-              <h3 class="mb-1 text-uppercase">Dr. Pooja Shah</h3>
-              <span class="specialty">MDS - Orthodontist</span>
-              <p class="bio">Certified clear aligners provider with expertise in smile makeovers and digital corrective orthodontics.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-3">
-          <div class="trainer-card-pro">
-            <div class="trainer-img-container">
-              <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?q=80&w=800&auto=format&fit=crop" class="img-fluid" alt="Endodontist" />
-            </div>
-            <div class="trainer-details text-start">
-              <h3 class="mb-1 text-uppercase">Dr. Rakesh Patel</h3>
-              <span class="specialty">Endodontist (RCT Specialist)</span>
-              <p class="bio">Specializing in single-sitting micro-endodontics and painless root canal treatments using dental operatory microscopes.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-3">
-          <div class="trainer-card-pro">
-            <div class="trainer-img-container">
-              <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=800&auto=format&fit=crop" class="img-fluid" alt="Pediatric Dentist" />
-            </div>
-            <div class="trainer-details text-start">
-              <h3 class="mb-1 text-uppercase">Dr. Ananya Joshi</h3>
-              <span class="specialty">Pediatric Dentist</span>
-              <p class="bio">Expert in gentle pediatric treatments, milk teeth restorations, and preventive fluoride treatments for kids.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact / Booking -->
-  <section id="contact" class="section text-white">
+  <!-- SERVICES SECTION -->
+  <section id="services" class="py-5 bg-light" style="padding-top: 90px !important;">
     <div class="container text-center">
-      <h1 class="main-heading text-center">Book An<span> Appointment</span></h1>
-      <p class="lead p">Direct slot booking to eliminate waiting times.</p>
-    </div>
-    <div class="container">
-      <div class="row g-4 mt-4 justify-content-center">
-        <div class="col-md-6 col-lg-5">
-          <div class="contact p-4 h-100">
-            <h4 class="mb-4">Clinic Details</h4>
-            <div class="contact-item">
-              <i class="bi bi-geo-alt"></i>
-              <div>
-                <h6>ADDRESS</h6>
-                <p>[Clinic Complex Name / Main Road, Area, City]</p>
-              </div>
-            </div>
+      <h2 class="section-title">Comprehensive Dental Treatments</h2>
+      <p class="section-subtitle">Reliable, modern solutions tailored for long-lasting oral health.</p>
 
-            <div class="contact-item">
-              <i class="bi bi-telephone"></i>
-              <div>
-                <h6>PHONE</h6>
-                <p>+91 [Clinic Phone Number]</p>
-              </div>
-            </div>
-
-            <div class="contact-item">
-              <i class="bi bi-envelope"></i>
-              <div>
-                <h6>EMAIL</h6>
-                <p>contact@apexdental.com</p>
-              </div>
-            </div>
-
-            <div class="contact-item">
-              <i class="bi bi-clock"></i>
-              <div>
-                <h6>CLINIC HOURS</h6>
-                <p>Mon - Sat: 10:00 AM - 1:30 PM | 5:00 PM - 8:30 PM<br />Sunday: Prior Appointment Only</p>
-              </div>
-            </div>
+      <div class="row g-4 text-start">
+        <div class="col-md-4">
+          <div class="service-card">
+            <div class="service-icon"><i class="bi bi-stars"></i></div>
+            <h5>Invisible Aligners & Braces</h5>
+            <p>Straighten crooked or crowded teeth discreetly with modern transparent aligners designed for adults and teens.</p>
           </div>
         </div>
 
-        <div class="col-md-7">
-          <div class="contact p-4 h-100">
-            <form onsubmit="event.preventDefault(); alert('Demo Appointment: Inquiries route directly to the clinic WhatsApp reception.');">
-              <div class="row g-4">
-                <div class="col-md-6">
-                  <input name="name" type="text" class="form-control" placeholder="Patient Full Name" required />
-                </div>
+        <div class="col-md-4">
+          <div class="service-card">
+            <div class="service-icon"><i class="bi bi-shield-plus"></i></div>
+            <h5>Painless Root Canal (RCT)</h5>
+            <p>Save infected teeth in a single visit using digital apex locators and advanced rotary instrumentation.</p>
+          </div>
+        </div>
 
-                <div class="col-md-6">
-                  <input name="phone" type="tel" class="form-control" placeholder="WhatsApp Number" required />
-                </div>
+        <div class="col-md-4">
+          <div class="service-card">
+            <div class="service-icon"><i class="bi bi-gem"></i></div>
+            <h5>Dental Implants</h5>
+            <p>Permanent, natural-looking tooth replacements with titanium implants for full chewing strength.</p>
+          </div>
+        </div>
 
-                <div class="col-12">
-                  <input name="treatment" type="text" class="form-control" placeholder="Treatment Needed (e.g. Tooth Pain, Cleaning, Braces)" required />
-                </div>
+        <div class="col-md-4">
+          <div class="service-card">
+            <div class="service-icon"><i class="bi bi-brightness-high"></i></div>
+            <h5>Teeth Whitening & Cleaning</h5>
+            <p>Ultrasonic scaling to remove tough tartar, tea/tobacco stains, and restore your natural enamel shine.</p>
+          </div>
+        </div>
 
-                <div class="col-12">
-                  <textarea name="message" class="form-control" placeholder="Preferred date / time or details about your dental issue..." required></textarea>
-                </div>
+        <div class="col-md-4">
+          <div class="service-card">
+            <div class="service-icon"><i class="bi bi-heart-pulse"></i></div>
+            <h5>Kids & Pediatric Dentistry</h5>
+            <p>Gentle checkups, cavity prevention, and painless milk teeth fillings in a friendly environment.</p>
+          </div>
+        </div>
 
-                <div class="col-12">
-                  <button type="submit" class="btn btn-butt w-100">
-                    Request Appointment
-                  </button>
-                </div>
-              </div>
-            </form>
+        <div class="col-md-4">
+          <div class="service-card">
+            <div class="service-icon"><i class="bi bi-patch-check"></i></div>
+            <h5>Ceramic Crowns & Bridges</h5>
+            <p>High-strength zirconia and ceramic caps that match the exact natural color and contour of your teeth.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <footer class="footer">
+  <!-- DOCTOR PROFILE -->
+  <section id="doctor" class="py-5">
     <div class="container">
-      <div class="row align-items-center">
-        <div class="col-md-6 text-md-start text-center mb-3 mb-md-0">
-          <h5 class="footer-logo">APEX DENTAL CLINIC</h5>
-          <p class="footer-text">Precision • Hygiene • Lasting Results</p>
-        </div>
-
-        <div class="col-md-6 text-md-end text-center">
-          <div class="footer-social">
-            <a href="#"><i class="bi bi-whatsapp"></i></a>
-            <a href="#"><i class="bi bi-geo-alt"></i></a>
-            <a href="#"><i class="bi bi-telephone"></i></a>
+      <div class="doctor-card">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-5">
+            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=800&auto=format&fit=crop" class="doctor-img" alt="Lead Dentist" />
+          </div>
+          <div class="col-lg-7">
+            <span class="badge bg-primary px-3 py-2 rounded-pill mb-2">CHIEF DENTAL SURGEON</span>
+            <h2 class="fw-bold mb-1">Dr. [Doctor Name], MDS</h2>
+            <p class="text-primary fw-semibold mb-3">Cosmetic Dentist & Implantologist • 10+ Years Experience</p>
+            <p class="text-muted mb-4" style="line-height: 1.7;">
+              Dedicated to delivering ethical, patient-centric dental care. Specializing in minimal-intervention procedures and pain-free treatments with the latest diagnostic imaging equipment.
+            </p>
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <div class="d-flex align-items-center gap-2">
+                  <i class="bi bi-check-circle-fill text-success"></i>
+                  <span class="fw-semibold">Certified Implantologist</span>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="d-flex align-items-center gap-2">
+                  <i class="bi bi-check-circle-fill text-success"></i>
+                  <span class="fw-semibold">Autoclave Sterilization</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <hr class="footer-divider" />
+  <!-- APPOINTMENT / CONTACT -->
+  <section id="contact" class="py-5">
+    <div class="container">
+      <div class="appointment-box">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <h2>Ready to Consult Doctor?</h2>
+            <p class="text-white-50 mb-4">Book your slot online to avoid long waiting room times. Instant confirmation via WhatsApp.</p>
+            <div class="d-flex flex-column gap-2 text-white-50 small">
+              <div><i class="bi bi-geo-alt-fill text-white me-2"></i> [Clinic Address / Landmark, City]</div>
+              <div><i class="bi bi-clock-fill text-white me-2"></i> Mon - Sat: 10:00 AM – 1:30 PM | 5:00 PM – 8:30 PM (Sunday Closed)</div>
+              <div><i class="bi bi-telephone-fill text-white me-2"></i> +91 [Clinic Phone Number]</div>
+            </div>
+          </div>
+          <div class="col-lg-5 text-lg-end text-center">
+            <a href="https://wa.me/919876543210?text=Hello%20Clinic,%20I%20want%20to%20book%20an%20appointment." class="btn-whatsapp px-4 py-3 fs-6">
+              <i class="bi bi-whatsapp fs-5"></i> Book WhatsApp Appointment
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-      <p class="copyright text-center mb-0">
-        © 2026 APEX DENTAL CLINIC. All Rights Reserved.
-      </p>
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container text-center">
+      <h5 class="text-white fw-bold mb-2">APEX DENTAL CARE</h5>
+      <p class="small mb-0">© 2026 Apex Dental Care. All Rights Reserved. Prototype Landing Page.</p>
     </div>
   </footer>
 
